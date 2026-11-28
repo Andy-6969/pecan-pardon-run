@@ -17,6 +17,8 @@ export const FARMER_LABELS = {
   search: 'SEARCHING...', giveup: 'LOST YOU', decoy: 'DISTRACTED', grab: 'GOT YOU!', sawHide: 'SAW YOU HIDE!',
 };
 
+const CORNER_LINES = ['Nowhere to go now!', 'End of the line, bird!', 'Got you cornered!'];
+
 function setState(f, state) {
   f.state = state;
   f.t = 0;
@@ -175,6 +177,11 @@ export function stepFarmer(state, dt, hooks) {
   f.x += f.speed * dt;
   gap = t.x - f.x;
   if (gap > FARMER.maxGap) f.x = t.x - FARMER.maxGap;
+  // Cornered: he is close and the turkey has had to slow for something in the way.
+  const wasCornered = f.cornered;
+  f.cornered = !t.hidden && gap < 5 && t.speed < 7 && t.stumbleT <= 0 && ['chase', 'throw', 'windup'].includes(f.state);
+  // (picked by the clock, not the course's random stream, so a seed's course and run stay the same)
+  if (f.cornered && !wasCornered) say(f, CORNER_LINES[Math.floor(state.time * 7) % CORNER_LINES.length], 1.4);
 }
 
 /** A tossed corn decoy stops the farmer if he is close enough to see it land. */

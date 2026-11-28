@@ -326,6 +326,14 @@ function oven(ctx, e, x, g, t) {
     ellipse(ctx, ox + 12 + (w - 50) / 2, g - 52, 28, 10);
     fillStroke(ctx, 'rgba(60,30,20,0.55)', 0);
   }
+  if (hot > 0.5) {
+    // heat glow on the wall and floor around the oven
+    const glow = ctx.createRadialGradient(x + 40, g - 40, 10, x + 40, g - 40, 260);
+    glow.addColorStop(0, `rgba(255,140,40,${0.35 * hot})`);
+    glow.addColorStop(1, 'rgba(255,120,30,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(x - 220, g - 300, 520, 360);
+  }
   if (open) {
     // the door hangs open, flame pours out along the floor
     roundRect(ctx, ox + 6, g - 30, w - 30, 16, 4);

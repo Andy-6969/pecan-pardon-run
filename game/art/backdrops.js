@@ -242,6 +242,24 @@ function kitchen(ctx, camX, t) {
       roundRect(ctx, x + 490 + k * 58, 196 + (k % 2) * 10, 38, 54 - (k % 2) * 10, 6);
       fillStroke(ctx, ['#e3a33a', '#c8402e', '#7aa04a', '#e8c07a', '#b45a2a'][k], 3);
     }
+    // the recipe card pinned up for tonight (comic timing)
+    ctx.save();
+    ctx.translate(x + 560, 300);
+    ctx.rotate(-0.05);
+    roundRect(ctx, 0, 0, 250, 130, 6);
+    fillStroke(ctx, '#fffaf0', 3);
+    ctx.fillStyle = '#c8261e';
+    ctx.fillRect(0, 0, 250, 30);
+    text(ctx, 'RECIPE: ROAST TURKEY', 125, 21, 15, '#fff', { align: 'center', weight: 900 });
+    ['1. Catch turkey', '2. Oven to 425°F', '3. Carve at 6 pm'].forEach((line, k) => text(ctx, line, 14, 56 + k * 24, 16, '#5a2a14', { weight: 800 }));
+    ctx.save();
+    ctx.translate(196, 62);
+    ctx.rotate(-0.22);
+    text(ctx, 'STILL LOOSE!', 0, 0, 14, '#c8261e', { align: 'center', weight: 900 });
+    ctx.restore();
+    ellipse(ctx, 125, 2, 6, 6);
+    fillStroke(ctx, '#c8261e', 2);
+    ctx.restore();
     // the calendar, Thursday circled
     roundRect(ctx, x + 870, 120, 150, 170, 6);
     fillStroke(ctx, '#fffaf0', 3);

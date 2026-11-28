@@ -15,10 +15,10 @@ export function coverMoment(st) {
   const oven = st.course.near.find((e) => {
     if (e.kind !== 'oven') return false;
     const sx = screenX(st, e.x);
-    return sx > 640 && sx < 980 && ovenPhase(e).name === 'blast' && ovenPhase(e).u > 0.3;
+    return sx > 600 && sx < 1060 && ovenPhase(e).name === 'blast' && ovenPhase(e).u > 0.3;
   });
   const fx = screenX(st, st.farmer.x);
-  return Boolean(oven) && fx > 120 && st.farmer.state === 'throw' && st.farmer.t > 0.3;
+  return Boolean(oven) && fx > 150 && st.farmer.state === 'throw' && st.farmer.t > 0.3;
 }
 
 export function hideMoment(st) {

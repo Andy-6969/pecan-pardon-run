@@ -200,6 +200,22 @@ export function drawTurkey(ctx, x, y, pose, plume, t, scale = 1) {
       ctx.stroke();
     }
     head(ctx, 26, -82 - bob, pose.mood ?? (pose.danger ? 'scared' : 'run'), t);
+    if (pose.danger && !pose.mood) {
+      // nervous sweat drops flying off his head
+      for (let i = 0; i < 2; i += 1) {
+        const k = (t * 2.5 + i * 0.5) % 1;
+        ctx.save();
+        ctx.globalAlpha *= 1 - k;
+        ctx.beginPath();
+        const sx = 14 - i * 12 - k * 16;
+        const sy = -104 - bob - k * 10 + k * k * 30;
+        ctx.moveTo(sx, sy - 7);
+        ctx.quadraticCurveTo(sx + 5, sy, sx, sy + 3);
+        ctx.quadraticCurveTo(sx - 5, sy, sx, sy - 7);
+        fillStroke(ctx, '#bfe6ff', 2);
+        ctx.restore();
+      }
+    }
     // front leg
     leg(ctx, 6, -26 - bob, pose.phase + Math.PI, 10, air);
   }

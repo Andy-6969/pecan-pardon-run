@@ -15,7 +15,7 @@ import { INK, outlined, panel, roundRect, fillStroke, text, font } from '../art/
 const G = GROUND_Y;
 const M = PX_PER_M;
 /** The world is drawn a little larger than the HUD, pivoting on the floor line. */
-export const ZOOM = 1.2;
+export const ZOOM = 1.28;
 const VW = VIEW.w / ZOOM;
 
 export function cameraX(state) {
@@ -165,6 +165,8 @@ export function drawWorld(ctx, state, view) {
     drawTurkey(ctx, 0, 0, { phase: 0, onGround: true, vy: 0, noShadow: true, mood: 'scared' }, view.plume, t, 0.9);
     ctx.restore();
   }
+
+  if (f.cornered && f.state !== 'throw' && !state.result) stateTag(ctx, tx + 10, G - 132 - tk.y, 'CORNERED! DASH (SHIFT)', '#c8261e');
 
   // hide prompt over the spot he stands at
   if (state.hidePrompt && !tk.hidden) {

@@ -1,5 +1,5 @@
 [
-  { "name": "1-kitchen-chase.jpg", "query": "?shot=cover&seed=52" },
+  { "name": "1-kitchen-chase.jpg", "query": "?shot=cover&seed=113" },
   { "name": "2-title.jpg", "query": "?shot=title" },
   { "name": "3-barn-hide.jpg", "query": "?shot=hide&seed=12" },
   { "name": "4-pardoned.jpg", "query": "?shot=end&seed=14&difficulty=fair" }
