@@ -1,0 +1,12 @@
+{
+  "name": "pecan-pardon-run",
+  "private": true,
+  "type": "module",
+  "description": "Pecan's Pardon Run: a Thanksgiving turkey escape game (canvas 2D, no dependencies)",
+  "scripts": {
+    "serve": "node serve.ts 8080",
+    "test": "node tools/simtest.mjs",
+    "shots": "node tools/shots.mjs screenshots"
+  },
+  "license": "MIT"
+}
