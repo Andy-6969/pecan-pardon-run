@@ -10,6 +10,10 @@ export default {
   farmerSpeed: 1.0,
   throwRate: 0,
   farmerLine: ['Get back in that pen!', 'Here, turkey turkey...', 'Dinner\'s at six, bird!'],
+  gambits: [
+    { kind: 'bold', name: 'THROUGH THE PIGPEN', text: 'x2 score · farmer faster · more knives' },
+    { kind: 'sneaky', name: 'BEHIND THE HAY WAGON', text: '1/3 of hazards cleared · farmer slower' },
+  ],
   goals: [
     { text: 'Hop 6 fences', stat: 'fence', target: 6 },
     { text: 'Peck 15 corn', stat: 'corn', target: 15 },

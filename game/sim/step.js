@@ -8,6 +8,7 @@ import { stepHiding, yankFromHiding } from './hiding.js';
 import { stepHazards, collideHazards, floorZoneAt } from './hazards.js';
 import { makeTurkey, stepTurkey, hurtTurkey } from './turkey.js';
 import { makeStageStats, award, bumpCombo, breakCombo, stepScoring, scorePass } from './scoring.js';
+import { offerGambit, chooseGambit } from './gambits.js';
 import { DIFFICULTIES, FARMER } from '../core/config.js';
 import { makeRng } from '../core/rng.js';
 
@@ -28,7 +29,9 @@ export function makeRun({ seed = 1, difficulty = 'fair', startStage = 0 } = {}) 
     floorZone: null, hidePrompt: null, result: null, endT: 0, practice: startStage > 0,
   };
   state.stageStats[first.index].reached = true;
-  state.popup = (text, color = '#ffe28a') => state.popups.push({ text, color, t: 0, x: state.turkey.x, y: state.turkey.y + 130 + (state.popups.length % 3) * 26 });
+  state.route = { name: '', kind: null, scoreMult: 1, farmerMod: 1, throwMod: 1, tag: '' };
+  offerGambit(state);
+  state.popup =(text, color = '#ffe28a') => state.popups.push({ text, color, t: 0, x: state.turkey.x, y: state.turkey.y + 130 + (state.popups.length % 3) * 26 });
   refreshNear(course, turkey.x);
   return state;
 }
@@ -51,6 +54,12 @@ export function stepRun(state, c, dt) {
   if (state.result) {
     state.endT += dt;
     tickEffects(state, dt);
+    return;
+  }
+  if (state.gambit) {
+    // the run waits on the Escape Gambit card
+    state.gambit.t += dt;
+    if (c.choice === 0 || c.choice === 1) chooseGambit(state, c.choice);
     return;
   }
   state.time += dt;
@@ -154,8 +163,9 @@ export function stepRun(state, c, dt) {
     award(state, 500, `${state.stage.def.name} CLEARED`, '#9be36b');
     state.stage = stageAt(state.course, t.x);
     st().reached = true;
-    state.banner = { title: `STAGE ${state.stage.index + 1}/5 · ${state.stage.def.name}`, sub: state.stage.def.tagline, t: 0 };
+    state.banner = null;
     state.farmer.throwCd = Math.max(state.farmer.throwCd, 2);
+    offerGambit(state);
     state.events.push({ type: 'stage', index: state.stage.index });
   }
   tickEffects(state, dt);

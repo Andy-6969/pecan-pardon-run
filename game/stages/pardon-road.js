@@ -11,6 +11,10 @@ export default {
   farmerSpeed: 1.14,
   throwRate: 1.25,
   farmerLine: ['That gate won\'t save you!', 'No pardon for you, bird!', 'I\'m right behind ya!'],
+  gambits: [
+    { kind: 'bold', name: 'STRAIGHT DOWN THE LANE', text: 'x2 score · farmer faster · more knives' },
+    { kind: 'sneaky', name: 'THROUGH THE ORCHARD', text: '1/3 of hazards cleared · farmer slower' },
+  ],
   goals: [
     { text: 'Reach the gate with 2+ feathers', stat: 'feathersAtGate', target: 2 },
     { text: 'Dodge 3 carving knives', stat: 'knife', target: 3 },

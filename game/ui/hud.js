@@ -110,13 +110,19 @@ export function drawHud(ctx, state, view) {
     text(ctx, count, 330, y, 15, p.live ? '#b8e89a' : '#e8b366', { align: 'right', weight: 900 });
   });
 
-  // decoy and controls
+  // the route chosen at this stage's gambit
+  if (state.route?.kind) {
+    const bold = state.route.kind === 'bold';
+    panel(ctx, 280, 108, 420, 36, { fill: bold ? 'rgba(120,34,14,0.92)' : 'rgba(30,70,36,0.92)', stroke: bold ? '#ffb45a' : '#9be36b', r: 10 });
+    text(ctx, `ROUTE: ${state.route.name}`, 296, 132, 16, '#fff4dc', { weight: 900 });
+    text(ctx, state.route.tag, 686, 132, 17, bold ? '#ffcf5a' : '#b8f28a', { align: 'right', weight: 900 });
+  }
+
+  // decoy
   const ready = Math.floor(state.cornBank / 5);
-  panel(ctx, 938, 668, 330, 98, { fill: 'rgba(40,22,12,0.88)' });
-  text(ctx, 'CORN DECOY · CLICK', 954, 690, 15, '#ffd166', { weight: 900 });
-  text(ctx, `${ready} ready (5 corn each)`, 954, 712, 15, '#f3e2bd', { weight: 800 });
-  text(ctx, 'Toss corn behind you: the farmer', 954, 734, 13, '#d8c0a0', { weight: 700 });
-  text(ctx, 'stops to pick it up.', 954, 752, 13, '#d8c0a0', { weight: 700 });
+  panel(ctx, 1000, 716, 268, 50, { fill: 'rgba(40,22,12,0.88)' });
+  text(ctx, 'CLICK · CORN DECOY', 1016, 737, 15, '#ffd166', { weight: 900 });
+  text(ctx, `${ready} ready · the farmer stops for it`, 1016, 756, 13, '#f3e2bd', { weight: 800 });
 
   roundRect(ctx, 356, 772, 568, 24, 8);
   fillStroke(ctx, 'rgba(30,16,8,0.82)', 0);

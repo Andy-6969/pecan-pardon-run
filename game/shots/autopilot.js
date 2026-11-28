@@ -8,6 +8,11 @@ export function autopilot(state, opts = {}) {
   const t = state.turkey;
   const c = { right: false, left: false, jumpPressed: false, jumpHeld: false, down: false, downPressed: false, dashPressed: false, decoyPressed: false };
   if (state.result) return c;
+  if (state.gambit) {
+    // bold route while there are feathers to spare, sneaky otherwise
+    c.choice = opts.choice ?? (t.feathers >= 2 ? 0 : 1);
+    return c;
+  }
   if (opts.hide) {
     // Explorer style: duck into hiding spots when the farmer is far enough not to see, and wait
     // until he gives up the search.

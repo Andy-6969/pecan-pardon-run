@@ -89,7 +89,8 @@ export function drawEnd(ctx, state, end, t, plume) {
     text(ctx, def.name.replace('THE ', ''), lx + 416, y - 8, 14, st.reached ? '#fff4dc' : '#8a7a6a', { weight: 900 });
     const done = def.goals.filter((g) => goalProgress(g, st).done).length;
     const medalName = ['NO MEDAL', 'BRONZE', 'SILVER', 'GOLD'][m];
-    text(ctx, st.cleared ? `${medalName} · ${done}/3 goals` : st.reached ? 'not cleared' : 'not reached', lx + 416, y + 10, 13, st.cleared ? '#b8e89a' : '#c9a98a', { weight: 700 });
+    const route = st.route === 'bold' ? ' · BOLD x2' : st.route === 'sneaky' ? ' · SNEAKY' : '';
+    text(ctx, st.cleared ? `${medalName} · ${done}/3${route}` : st.reached ? 'not cleared' : 'not reached', lx + 416, y + 10, 13, st.cleared ? '#b8e89a' : '#c9a98a', { weight: 700 });
   });
 
   // last runs

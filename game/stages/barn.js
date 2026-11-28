@@ -10,6 +10,10 @@ export default {
   farmerSpeed: 1.06,
   throwRate: 0.6,
   farmerLine: ['Nowhere left to run, bird!', 'I\'ll check every stall!', 'That hay\'s movin\'...'],
+  gambits: [
+    { kind: 'bold', name: 'ACROSS THE HAY LOFT', text: 'x2 score · farmer faster · more knives' },
+    { kind: 'sneaky', name: 'UNDER THE STALLS', text: '1/3 of hazards cleared · farmer slower' },
+  ],
   goals: [
     { text: 'Duck 4 low beams', stat: 'beam', target: 4 },
     { text: 'Make 3 close shaves', stat: 'closeShave', target: 3 },

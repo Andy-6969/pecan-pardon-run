@@ -8,6 +8,7 @@ import { drawWorld } from './render/draw-world.js';
 import { drawHud } from './ui/hud.js';
 import { drawTitle } from './ui/title-screen.js';
 import { drawEnd } from './ui/end-screen.js';
+import { drawGambit } from './ui/gambit-card.js';
 import { makeParticles, burst, stepParticles } from './art/particles.js';
 import { stageMedal } from './sim/scoring.js';
 import { VIEW, STEP, PX_PER_M, GROUND_Y, PLUMES } from './core/config.js';
@@ -126,6 +127,14 @@ function update(dt) {
   unlockAudio();
   startMusic();
   const s = app.run;
+  if (s.gambit) {
+    const pick = clicks.map((c) => clickAt(app.buttons, c)).find((b) => b?.action === 'gambit');
+    const c = input.controls(false);
+    if (pick) c.choice = pick.value;
+    stepRun(s, c, dt);
+    handleEvents(s);
+    return;
+  }
   let decoy = clicks.some((c) => c.button === 0);
   let left = dt;
   while (left > 1e-6) {
@@ -150,6 +159,7 @@ export function render() {
   }
   drawWorld(ctx, app.run, view);
   if (app.mode === 'play') drawHud(ctx, app.run, view);
+  if (app.mode === 'play' && app.run.gambit) app.buttons = drawGambit(ctx, app.run, app.time, view.plume);
   if (app.mode === 'end') app.buttons = drawEnd(ctx, app.run, app.end, app.time, view.plume);
 }
 

@@ -5,8 +5,7 @@
 // save holds real medals and a best score. When the frame is drawn the page title says shot-ready.
 import { STEP } from '../core/config.js';
 import { autopilot } from './autopilot.js';
-import { coverMoment, hideMoment } from './moments.js';
-import { hideSpotAt } from '../sim/hiding.js';
+import { coverMoment, hideMoment, hideSteer } from './moments.js';
 import { stepRun } from '../sim/step.js';
 
 const params = new URLSearchParams(location.search);
@@ -43,23 +42,8 @@ const SCENES = {
     play(env, s, coverMoment, 300);
   },
   hide(env) {
-    env.startRun({ seed: seed + 1, difficulty: 'fair' });
-    const s = env.app.run;
-    let hiding = false;
-    const steer = (st) => {
-      const c = autopilot(st);
-      const gap = st.turkey.x - st.farmer.x;
-      if (st.stage.def.id === 'barn' && !st.turkey.hidden && !hiding) {
-        const spot = hideSpotAt(st);
-        if (spot && spot.kind === 'hay' && gap > 5 && st.turkey.onGround) {
-          hiding = true;
-          return { ...c, right: false, jumpPressed: false, down: true, downPressed: true };
-        }
-      }
-      if (st.turkey.hidden) return { right: false, left: false, jumpPressed: false, jumpHeld: false, down: false, downPressed: false, dashPressed: false, decoyPressed: false };
-      return c;
-    };
-    play(env, s, hideMoment, 300, steer);
+    env.startRun({ seed, difficulty: 'fair' });
+    play(env, env.app.run, hideMoment, 300, hideSteer(autopilot));
   },
   end(env) {
     SCENES.title(env);

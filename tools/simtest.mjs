@@ -12,7 +12,7 @@ const check = (ok, msg) => {
   console.log(`${ok ? 'pass' : 'FAIL'}  ${msg}`);
   if (!ok) failed += 1;
 };
-const idle = { right: false, left: false, jumpPressed: false, jumpHeld: false, down: false, downPressed: false, dashPressed: false, decoyPressed: false };
+const idle = { right: false, left: false, jumpPressed: false, jumpHeld: false, down: false, downPressed: false, dashPressed: false, decoyPressed: false, choice: 1 };
 
 function play(seed, difficulty, opts = {}, maxSeconds = 400) {
   const s = makeRun({ seed, difficulty, startStage: opts.startStage ?? 0 });
@@ -54,6 +54,22 @@ console.log(`      sloppy harvest: ${sloppy.result?.kind} (${sloppy.result?.caus
 
 const kitchen = play(9, 'fair', { startStage: 3 }, 120);
 check(kitchen.stageStats[3].reached, `practice start in the kitchen works (${kitchen.result?.kind} at ${kitchen.result?.distance} m)`);
+
+// The Escape Gambit: the run waits for a route, bold doubles score, sneaky clears a third of the hazards.
+const g = makeRun({ seed: 21 });
+stepRun(g, { ...idle, choice: null }, 1);
+check(Boolean(g.gambit) && g.time === 0, 'a run waits on the Escape Gambit card before it starts');
+const before = g.course.entities.filter((e) => e.alive && e.x < g.stage.end && ['block', 'oven', 'rack'].includes(e.role)).length;
+stepRun(g, { ...idle, choice: 1 }, STEP);
+const after = g.course.entities.filter((e) => e.alive && e.x < g.stage.end && ['block', 'oven', 'rack'].includes(e.role)).length;
+check(!g.gambit && g.route.kind === 'sneaky' && after < before * 0.75, `the sneaky route clears hazards (${before} -> ${after})`);
+const bold = makeRun({ seed: 21 });
+stepRun(bold, { ...idle, choice: 0 }, STEP);
+for (let i = 0; i < 240; i += 1) stepRun(bold, idle, STEP);
+const plain = makeRun({ seed: 21 });
+stepRun(plain, { ...idle, choice: 1 }, STEP);
+for (let i = 0; i < 240; i += 1) stepRun(plain, idle, STEP);
+check(bold.score >= plain.score * 1.8, `the bold route pays double (${bold.score} vs ${plain.score})`);
 
 console.log(failed ? `${failed} failed` : 'all passed');
 process.exitCode = failed ? 1 : 0;

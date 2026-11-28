@@ -11,6 +11,10 @@ export default {
   farmerSpeed: 1.1,
   throwRate: 1,
   farmerLine: ['Oven\'s hot, bird!', 'Hold still for the knife!', 'Gravy\'s waiting on you!'],
+  gambits: [
+    { kind: 'bold', name: 'OVEN ROW', text: 'x2 score · farmer faster · more knives' },
+    { kind: 'sneaky', name: 'PANTRY CRAWL', text: '1/3 of hazards cleared · farmer slower' },
+  ],
   goals: [
     { text: 'Pass 4 ovens unburnt', stat: 'oven', target: 4 },
     { text: 'Dodge 5 carving knives', stat: 'knife', target: 5 },

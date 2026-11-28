@@ -15,7 +15,7 @@ export function makeStageStats() {
 }
 
 export function award(state, points, label, color = '#ffe28a') {
-  const gained = Math.round(points * state.combo * state.diff.score);
+  const gained = Math.round(points * state.combo * state.diff.score * (state.route?.scoreMult ?? 1));
   state.score += gained;
   if (label) state.popup(`${label} +${gained}`, color);
   return gained;
@@ -37,7 +37,7 @@ export function breakCombo(state) {
 export function stepScoring(state, dt) {
   const metres = Math.floor(state.turkey.x);
   if (metres > state.lastMetre) {
-    state.score += Math.round((metres - state.lastMetre) * SCORE.perMetre * state.diff.score);
+    state.score += Math.round((metres - state.lastMetre) * SCORE.perMetre * state.diff.score * (state.route?.scoreMult ?? 1));
     state.lastMetre = metres;
   }
   if (state.comboT > 0) {

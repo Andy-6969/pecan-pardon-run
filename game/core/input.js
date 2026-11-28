@@ -10,6 +10,8 @@ const KEYS = {
   down: ['ArrowDown', 'KeyS'],
   dash: ['ShiftLeft', 'ShiftRight', 'KeyK'],
   decoy: ['KeyE', 'KeyJ'],
+  pick1: ['Digit1', 'Numpad1'],
+  pick2: ['Digit2', 'Numpad2'],
 };
 
 export function makeInput(canvas) {
@@ -53,8 +55,9 @@ export function makeInput(canvas) {
         downPressed: any(KEYS.down, pressed),
         dashPressed: any(KEYS.dash, pressed),
         decoyPressed: any(KEYS.decoy, pressed) || clickDecoy,
+        choice: any(KEYS.pick1, pressed) ? 0 : any(KEYS.pick2, pressed) ? 1 : null,
       };
-      for (const list of [KEYS.jump, KEYS.down, KEYS.dash, KEYS.decoy]) for (const k of list) pressed.delete(k);
+      for (const list of [KEYS.jump, KEYS.down, KEYS.dash, KEYS.decoy, KEYS.pick1, KEYS.pick2]) for (const k of list) pressed.delete(k);
       return c;
     },
     tapped(code) {

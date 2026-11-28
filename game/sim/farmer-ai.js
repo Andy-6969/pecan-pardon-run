@@ -32,7 +32,8 @@ export function stepFarmer(state, dt, hooks) {
   const f = state.farmer;
   const t = state.turkey;
   const stage = state.stage.def;
-  const mult = stage.farmerSpeed * state.diff.farmer;
+  const route = state.route ?? { farmerMod: 1, throwMod: 1 };
+  const mult = stage.farmerSpeed * state.diff.farmer * route.farmerMod;
   const chaseSpeed = FARMER.baseSpeed * mult;
   f.t += dt;
   if (f.sayT > 0) f.sayT -= dt;
@@ -59,7 +60,7 @@ export function stepFarmer(state, dt, hooks) {
         say(f, 'GOTCHA!', 1);
         break;
       }
-      f.throwCd -= dt * stage.throwRate * state.diff.hazards;
+      f.throwCd -= dt * stage.throwRate * state.diff.hazards * route.throwMod;
       if (stage.throwRate > 0 && f.throwCd <= 0 && gap > FARMER.throwGapMin && gap < FARMER.throwGapMax) {
         setState(f, 'throw');
         f.aim = state.rng.chance(0.5) ? 'high' : 'low';

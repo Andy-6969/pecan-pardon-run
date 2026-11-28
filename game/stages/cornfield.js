@@ -10,6 +10,10 @@ export default {
   farmerSpeed: 1.03,
   throwRate: 0.45,
   farmerLine: ['I can hear you rustlin\'!', 'Come out, drumstick!', 'You\'re only making me hungrier!'],
+  gambits: [
+    { kind: 'bold', name: 'DOWN THE TRACTOR ROW', text: 'x2 score · farmer faster · more knives' },
+    { kind: 'sneaky', name: 'DEEP IN THE STALKS', text: '1/3 of hazards cleared · farmer slower' },
+  ],
   goals: [
     { text: 'Hide in a corn shock', stat: 'hideCornShock', target: 1 },
     { text: 'Duck 3 crows', stat: 'crow', target: 3 },

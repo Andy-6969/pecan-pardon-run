@@ -93,7 +93,7 @@ export function drawWorld(ctx, state, view) {
     const wob = Math.sin(t * 30) * (tk.nerve < 1.5 ? 2 : 0.5);
     ctx.save();
     ctx.translate(wob, 0);
-    if (hs.kind !== 'table') drawTailPeek(ctx, tx - 14, G - 36, view.plume, t, tk.nerve);
+    if (hs.kind !== 'table') drawTailPeek(ctx, tx - 10, G - 58, view.plume, t, tk.nerve);
     drawEntity(ctx, hs, hx, G, t);
     ctx.restore();
     drawPeek(ctx, tx, G - (hs.kind === 'table' ? 26 : 52), t, tk.nerve);
